@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://chi3wnio3o8xf"]
+
+[ext_resource type="Texture2D" uid="uid://byp6strlli7hn" path="res://assets/miscellaneous sprites/wood_slab_left.png" id="1_0o6c1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4g4w8"]
+size = Vector2(16, 6)
+
+[node name="Slab_left" type="AnimatableBody2D" unique_id=717563662]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=248334668]
+texture = ExtResource("1_0o6c1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1694785806]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_4g4w8")
+one_way_collision = true

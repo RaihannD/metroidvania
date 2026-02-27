@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cfo7uy8jti6df"]
+
+[ext_resource type="Script" uid="uid://clt8xooowdlyg" path="res://scripts/spikes.gd" id="1_xbcdo"]
+[ext_resource type="Texture2D" uid="uid://4o8lkr5euqb5" path="res://assets/miscellaneous sprites/spikes.png" id="2_bflj7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5pg7g"]
+size = Vector2(12, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbcdo"]
+size = Vector2(14, 13)
+
+[node name="spikes" type="AnimatableBody2D" unique_id=1976291200]
+script = ExtResource("1_xbcdo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=463989026]
+texture = ExtResource("2_bflj7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=524328473]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_5pg7g")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1889554113]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=305667578]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_xbcdo")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
