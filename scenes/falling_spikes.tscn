@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://sfu06j865o8q"]
+
+[ext_resource type="Texture2D" uid="uid://cvyopcf40nrm7" path="res://assets/miscellaneous sprites/trap_spikes_anim_strip_7.png" id="1_2iqdx"]
+[ext_resource type="Script" uid="uid://dio5wp5yvixgd" path="res://scripts/falling_spike.gd" id="2_aovdo"]
+[ext_resource type="Texture2D" uid="uid://bd17x5hsk480q" path="res://assets/miscellaneous sprites/spikes_trap.png" id="2_gi8wp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aovdo"]
+atlas = ExtResource("1_2iqdx")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1unxr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aovdo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kq7fb"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eyyri"]
+size = Vector2(16, 188)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1unxr"]
+size = Vector2(16, 18)
+
+[node name="falling_spikes" type="Node2D" unique_id=2085397997]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1224899555]
+sprite_frames = SubResource("SpriteFrames_1unxr")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1111161850]
+collision_mask = 2
+script = ExtResource("2_aovdo")
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" unique_id=924242552]
+position = Vector2(0, -20)
+texture = ExtResource("2_gi8wp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1923665890]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_kq7fb")
+
+[node name="detection" type="Area2D" parent="AnimatableBody2D" unique_id=1139198408]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D/detection" unique_id=1429617173]
+position = Vector2(0, 66)
+shape = SubResource("RectangleShape2D_eyyri")
+
+[node name="hitbox" type="Area2D" parent="AnimatableBody2D" unique_id=574895911]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D/hitbox" unique_id=1549600641]
+position = Vector2(0, -19)
+shape = SubResource("RectangleShape2D_1unxr")
+
+[connection signal="body_entered" from="AnimatableBody2D/detection" to="AnimatableBody2D" method="_on_detection_body_entered"]
+[connection signal="body_entered" from="AnimatableBody2D/hitbox" to="AnimatableBody2D" method="_on_hitbox_body_entered"]

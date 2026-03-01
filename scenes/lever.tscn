@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dt02miyn55kgh"]
+
+[ext_resource type="Texture2D" uid="uid://1bxo1xjym1sx" path="res://assets/miscellaneous sprites/lever_turned_left.png" id="1_ncfea"]
+[ext_resource type="Script" uid="uid://xfrmy36108gn" path="res://scripts/lever.gd" id="1_qxmkn"]
+[ext_resource type="Texture2D" uid="uid://degcmqbcve4yn" path="res://assets/miscellaneous sprites/lever_turned_right.png" id="2_qxmkn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8di2w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ncfea")
+}],
+"loop": false,
+"name": &"off",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qxmkn")
+}],
+"loop": false,
+"name": &"on",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dkrws"]
+size = Vector2(16, 11)
+
+[node name="lever" type="Area2D" unique_id=232094846]
+collision_mask = 2
+script = ExtResource("1_qxmkn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=653185823]
+sprite_frames = SubResource("SpriteFrames_8di2w")
+animation = &"off"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=412398664]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_dkrws")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

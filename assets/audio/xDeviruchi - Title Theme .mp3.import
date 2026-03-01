@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ce10l2vc11cbo"
+path="res://.godot/imported/xDeviruchi - Title Theme .mp3-745b5a80f93d1d5dee7025dc5add93df.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/xDeviruchi - Title Theme .mp3"
+dest_files=["res://.godot/imported/xDeviruchi - Title Theme .mp3-745b5a80f93d1d5dee7025dc5add93df.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="First Game"
-run/main_scene="uid://c66f2tiagg1sr"
+run/main_scene="uid://cq4s2c577g325"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 global="*uid://cbf6ote8p6neq"
+
+[display]
+
+window/stretch/mode="canvas_items"
 
 [input]
 

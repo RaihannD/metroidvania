@@ -1,5 +1,7 @@
 extends CharacterBody2D
 @onready var animated_sprite = $AnimatedSprite2D
+@onready var hitsfx_2: AudioStreamPlayer = $hitsfx2
+
 
 
 #health status
@@ -84,13 +86,13 @@ func get_damaged():
 		var direction = -sign(player.global_position.x - global_position.x)
 		isKnockback = true
 		knockback_velocity = direction * 150
-		print("hit")
 		$take_damage_cooldown.start()
 		if enemy_health <= 0:
 			animated_sprite.play("dead")
 			await animated_sprite.animation_finished
 			queue_free()
 		else:
+			hitsfx_2.play()
 			animated_sprite.play("hurt")
 			await animated_sprite.animation_finished
 			isHurt = false

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://fvciuulyysy5" path="res://assets/enemies sprites/slime/slime_hit_anim_strip_3.png" id="3_gstla"]
 [ext_resource type="Texture2D" uid="uid://br1gqerq8u6pu" path="res://assets/enemies sprites/slime/slime_idle_anim_strip_5.png" id="4_v5wyi"]
 [ext_resource type="Texture2D" uid="uid://b4g1onssf6d7f" path="res://assets/enemies sprites/slime/slime_walk_anim_strip_15.png" id="5_0l8pv"]
+[ext_resource type="AudioStream" uid="uid://cx1bk8hdpl6ay" path="res://assets/audio/Hit damage 1.mp3" id="6_fd6lc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vnioy"]
 atlas = ExtResource("2_fd6lc")
@@ -236,12 +237,13 @@ animations = [{
 radius = 5.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jn7vh"]
-radius = 46.010868
+radius = 57.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2npkn"]
 radius = 13.0
 
 [node name="slime" type="CharacterBody2D" unique_id=73982180]
+z_index = 2
 script = ExtResource("1_2npkn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1412706624]
@@ -259,6 +261,7 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="detetction_area" unique_id=841921804]
+z_index = 2
 shape = SubResource("CircleShape2D_jn7vh")
 
 [node name="enemy_hitbox" type="Area2D" parent="." unique_id=927735341]
@@ -268,6 +271,9 @@ collision_mask = 2
 shape = SubResource("CircleShape2D_2npkn")
 
 [node name="take_damage_cooldown" type="Timer" parent="." unique_id=719618212]
+
+[node name="hitsfx2" type="AudioStreamPlayer" parent="." unique_id=1584068580]
+stream = ExtResource("6_fd6lc")
 
 [connection signal="body_entered" from="detetction_area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="detetction_area" to="." method="_on_detection_area_body_exited"]

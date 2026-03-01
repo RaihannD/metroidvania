@@ -1,6 +1,10 @@
 extends CharacterBody2D
 @onready var animated_sprite = $AnimatedSprite2D
 @onready var coin_label = $coins_total/HBoxContainer/Label
+@onready var game_audio: AudioStreamPlayer = $game_audio
+@onready var hitplayersfx = $hitplayersfx
+@onready var jumpsfx: AudioStreamPlayer = $jumpsfx
+
 
 var facing = "none"
 #player mvoement
@@ -19,29 +23,38 @@ var attackCooldown = true
 var isEnemyAttacking = false
 var isPlayerAttacking = false
 #take knockback
+var isKnockback = false
+var knockback_velocity = 0
+var enemy_in_range = null
 
 func _ready() -> void:
+	game_audio.play()
 	var hearts_parent = $Health_bar/HBoxContainer
 	for child in hearts_parent.get_children():
 		hearts_list.append(child)
 	
 	
-func take_damage():
+func take_damage(enemy_position):
+	
 	if isDead:
 		return
+	var direction = sign(global_position.x - enemy_position.x)
 	if health > 0:
 		health -= 1
 		isHurt = true
+		isKnockback = true
+		knockback_velocity = direction * 150
+		hitplayersfx.play()
 		animated_sprite.play("hurt")
 		update_hearts()
 		await animated_sprite.animation_finished
 		isHurt = false
-	if health == 0:
+	if health <= 0:
 		isDead = true
 		animated_sprite.play("dead")
 		await animated_sprite.animation_finished
+		get_tree().get_root().add_child(load("res://scenes/game_over.tscn").instantiate())
 		queue_free()
-		get_tree().reload_current_scene()
 		
 		
 func update_hearts():
@@ -64,6 +77,14 @@ func _physics_process(delta: float) -> void: #checks regularly
 	enemy_attack()
 	if isDead:
 		return
+		
+	if isKnockback:
+		velocity.x = knockback_velocity
+		knockback_velocity = move_toward(knockback_velocity, 0, 600 * delta)
+		
+		if abs(knockback_velocity) < 5:
+			isKnockback = false
+		move_and_slide()
 	if isHurt:
 		move_and_slide()
 		return
@@ -90,9 +111,6 @@ func _physics_process(delta: float) -> void: #checks regularly
 			else:
 				animated_sprite.play("jump_down")
 		
-		
-		
-			
 		if direction:
 			velocity.x = direction * SPEED
 			animated_sprite.play("run")
@@ -122,19 +140,21 @@ func _physics_process(delta: float) -> void: #checks regularly
 func _on_hitbox_body_entered(body) -> void:
 	if body.has_method("enemy"):
 		isEnemyInAttackRange = true
+		enemy_in_range = body
 		
 	
 
 func _on_hitbox_body_exited(body: Node2D) -> void:
 	if body.has_method("enemy"):
 		isEnemyInAttackRange = false
+		enemy_in_range = null
 		
 func player():
 	pass
 		
 func enemy_attack():
-	if isEnemyInAttackRange and attackCooldown == true:
-		take_damage()
+	if isEnemyInAttackRange and attackCooldown == true and enemy_in_range != null:
+		take_damage(enemy_in_range.global_position)
 		attackCooldown = false
 		$attackCooldown.start()
 		
@@ -158,3 +178,18 @@ func _on_player_attack_cooldown_timeout() -> void:
 	$playerAttackCooldown.stop()
 	global.playerCurrentlyAttacking = false
 	isPlayerAttacking = false
+	
+
+
+
+func _on_floor_collison_body_entered(body: Node2D) -> void:
+	if body.is_in_group("pushables"):
+		body.collision_layer = 1
+		#body.collision_mask = 1
+	
+
+func _on_floor_collison_body_exited(body: Node2D) -> void:
+	if body.is_in_group("pushables"):
+		body.collision_layer = 2
+		#body.collision_mask = 2
+	

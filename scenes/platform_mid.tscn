@@ -19,3 +19,4 @@ texture = ExtResource("2_lp20x")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1586340493]
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_eqiil")
+one_way_collision = true
